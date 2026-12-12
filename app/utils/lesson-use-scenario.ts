@@ -7,7 +7,7 @@ const fallbackPromptByPhraseId: Readonly<Record<string, LocalizedText>> = {
   "lesson-2-family-mother": { zh: "你要向朋友介紹站在旁邊的媽媽。哪一個詞最適合稱呼她？", en: "You are introducing your mother, who is standing beside you. Which phrase best names her?" },
   "lesson-2-family-father": { zh: "你要告訴同學照片裡的人是爸爸。哪一個詞最適合？", en: "You want to tell a classmate that the person in the photo is your father. Which phrase fits?" },
   "lesson-3-numbers-one": { zh: "桌上只有一粒柑仔。你要說出數量，應該選哪一個數字？", en: "There is only one orange on the table. Which number states the amount?" },
-  "lesson-3-numbers-two": { zh: "你拿著兩張車票。你要說出數量，應該選哪一個數字？", en: "You are holding two tickets. Which number states the amount?" },
+  "lesson-3-numbers-two": { zh: "數字卡上印著 2。單獨讀這個數字，要選哪一個？", en: "The card shows 2. Which choice reads this number on its own?" },
   "lesson-4-food-and-drink-meal": { zh: "家人問你晚餐想吃什麼主食。你想回答「飯」，應該選哪一個詞？", en: "Your family asks what staple food you want for dinner. Which phrase answers ‘rice or a meal’?" },
   "lesson-4-food-and-drink-tea": { zh: "朋友邀你坐下來喝茶。哪一個詞最符合這個動作？", en: "A friend invites you to sit down and drink tea. Which phrase matches that action?" },
   "lesson-5-daily-today": { zh: "別人問活動是哪一天，你要回答就是今天。哪一個詞最適合？", en: "Someone asks which day the event is, and you want to answer ‘today.’ Which phrase fits?" },
