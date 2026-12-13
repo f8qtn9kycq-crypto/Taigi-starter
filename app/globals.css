@@ -1879,7 +1879,7 @@ footer a:hover {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .modal-close:hover { background-color: #f0ece4; }
+  .modal-close:hover { background-image: radial-gradient(circle closest-side, #f0ece4 97%, transparent 100%); }
 }
 
 .review-modal > p {
