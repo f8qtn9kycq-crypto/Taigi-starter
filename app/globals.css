@@ -1871,11 +1871,15 @@ footer a:hover {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50%;
-  background: #f0ece4;
+  border-radius: 8px;
+  background: transparent;
   color: var(--muted);
   cursor: pointer;
   font-size: 24px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-close:hover { background-color: #f0ece4; }
 }
 
 .review-modal > p {
