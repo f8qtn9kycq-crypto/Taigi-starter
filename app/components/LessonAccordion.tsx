@@ -5,6 +5,8 @@ import { useMobileStagePager } from "../hooks/useMobileStagePager";
 import type { LessonCopy } from "../taigi-content";
 import type { PlayableLesson } from "../types/lesson";
 import LessonStagePanel from "./LessonStagePanel";
+import NumberExtension from "./NumberExtension";
+import { NUMBER_EXTENSION_LESSON_ID } from "../data/number-extension";
 
 type LessonAccordionProps = {
   text: LessonCopy;
@@ -178,6 +180,7 @@ const LessonAccordion = forwardRef<HTMLElement, LessonAccordionProps>(
             );
           })}
         </ol>
+        {lesson.id === NUMBER_EXTENSION_LESSON_ID && <NumberExtension zh={text.locale === "zh"} />}
       </section>
     );
   },
