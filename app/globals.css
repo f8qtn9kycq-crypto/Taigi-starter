@@ -1872,10 +1872,14 @@ footer a:hover {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: #f0ece4;
+  background: transparent;
   color: var(--muted);
   cursor: pointer;
   font-size: 24px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-close:hover { background-image: radial-gradient(circle closest-side, #f0ece4 97%, transparent 100%); }
 }
 
 .review-modal > p {
