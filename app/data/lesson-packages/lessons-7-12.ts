@@ -513,7 +513,7 @@ export const lessonPackages7To12: readonly RawLessonPackage[] = [
     },
     mission: {
       zh: "看情境，選出餐食、地點和時間的台語說法。",
-      en: "Choose the Taigi words for the meal, place, and time in each scenario.",
+      en: "Choose one Taigi answer in each short scenario: meal, place, or time.",
     },
     status: "planned",
     stagePlan,

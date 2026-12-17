@@ -96,6 +96,6 @@ test("Lesson 20 describes the three text choices learners actually practice", ()
   assert.equal(lesson?.status, "prototype");
   assert.ok(lesson?.status === "prototype");
   assert.equal(lesson.mission.zh, "看情境，選出餐食、地點和時間的台語說法。");
-  assert.equal(lesson.mission.en, "Choose the Taigi words for the meal, place, and time in each scenario.");
+  assert.equal(lesson.mission.en, "Choose one Taigi answer in each short scenario: meal, place, or time.");
   assert.deepEqual(lesson.phrases.map((phrase) => phrase.useScenario?.choices.find((choice) => choice.isCorrect)?.hanji), ["飯", "阮兜", "今仔日"]);
 });
