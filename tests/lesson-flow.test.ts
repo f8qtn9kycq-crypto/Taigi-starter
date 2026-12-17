@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { lessonCatalog, prototypeLesson } from "../app/data/lessons.ts";
 import { LESSON_STAGE_IDS } from "../app/types/lesson.ts";
@@ -37,6 +39,22 @@ test("Lesson 1 Use has one source-backed best response among three choices", () 
   assert.ok(scenario.explanation.zh.trim());
   assert.ok(scenario.explanation.en.trim());
   assert.ok(scenario.choices.every((choice) => choice.sourceUrl.startsWith("https://sutian.moe.edu.tw/")));
+});
+
+test("Lesson 1 model answer uses the exact licensed, unmodified sentence asset", () => {
+  const phrase = prototypeLesson.phrases[0];
+  const choices = phrase.useScenario!.choices;
+  const answer = choices.find((choice) => choice.isCorrect)!;
+  const audio = answer.audioAttribution!;
+  assert.equal(audio.contentHanji, answer.hanji);
+  assert.equal(answer.tailo, "Guá tsia̍h-pá--ah.");
+  assert.notEqual(audio.audioUrl, phrase.audioUrl);
+  assert.equal(audio.sourceUrl, answer.sourceUrl);
+  assert.equal(audio.license, "CC BY-ND 3.0 TW");
+  assert.equal(audio.isUnmodifiedOriginal, true);
+  assert.ok(choices.filter((choice) => !choice.isCorrect).every((choice) => !choice.audioAttribution));
+  const bytes = readFileSync(new URL(`../public${audio.audioUrl}`, import.meta.url));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), "1e9307ed8bbe2e87b5d29eb49d40ac462a03b8c3c217669b871046cb795b5934");
 });
 
 test("planned lessons remain truthful content placeholders", () => {
