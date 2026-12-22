@@ -2654,3 +2654,14 @@ footer a:hover {
 .number-extension-quiz > div { display: flex; gap: .4rem; flex-wrap: wrap; margin-block: .45rem; }
 .number-extension-quiz button { min-width: 44px; }
 .number-extension-attribution { font-size: .85rem; }
+
+/* The mobile lesson has a fixed-height shell; keep optional practice within
+ * its own scroll region so the bottom navigation cannot cover its controls. */
+@media (max-width: 639px) {
+  .number-extension { flex: none; margin: .4rem 14px; min-width: 0; }
+  .number-extension[open] {
+    max-height: 42dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
