@@ -32,9 +32,9 @@ function ListeningQuestion({ zh, sound, position, focusHear, onNext, onRetry }: 
   const correct = heard && choice === sound.value && !audio.hasError;
   useEffect(() => { if (focusHear) hearButton.current?.focus(); }, [focusHear]);
   return (
-    <div className="number-extension-quiz">
-      <p>{zh ? `第 ${position + 1}/3 題：聽聽看，數到幾？` : `Question ${position + 1}/3: listen and choose the number.`}</p>
-      <button ref={hearButton} type="button" className="number-extension-button" disabled={starting} onClick={async () => {
+    <section className="number-extension-quiz" aria-label={zh ? "聽辨測驗" : "Listening quiz"}>
+      <h3 className="number-extension-heading">{zh ? "聽辨" : "Listening quiz"} <small>{position + 1}/3</small></h3>
+      <button ref={hearButton} type="button" className={`number-extension-button${correct ? "" : " number-extension-question-play"}`} disabled={starting} onClick={async () => {
         if (pending.current) return;
         if (audio.hasError) { onRetry(); return; }
         pending.current = true;
@@ -45,23 +45,27 @@ function ListeningQuestion({ zh, sound, position, focusHear, onNext, onRetry }: 
           pending.current = false;
           setStarting(false);
         }
-      }}>{audio.hasError ? (zh ? "重新載入音檔" : "Reload audio") : audio.isPlaying ? (zh ? "暫停" : "Pause") : (zh ? "聽數量" : "Hear the number")}</button>
-      <div role="group" aria-label={zh ? "選數字" : "Choose a number"}>
+      }}>
+        <span aria-hidden="true">{audio.hasError ? "↻" : audio.isPlaying ? "⏸" : "▶"}</span>
+        {audio.hasError ? (zh ? "重新載入音檔" : "Reload audio") : audio.isPlaying ? (zh ? "暫停" : "Pause") : (zh ? "播放題目" : "Play question")}
+      </button>
+      <p className="number-extension-answer-label">{zh ? "選答案" : "Choose answer"}</p>
+      <div role="group" aria-label={zh ? "選答案" : "Choose answer"}>
         {numberListeningChoices.map((value) => (
-          <button key={value} type="button" className="number-extension-button" disabled={!heard || audio.hasError || correct || starting}
+          <button key={value} type="button" className="number-extension-button number-extension-answer" disabled={!heard || audio.hasError || correct || starting}
             aria-pressed={choice === value} onClick={() => setChoice(value)}>{value}</button>
         ))}
       </div>
-      <p role="status">
+      <p className="number-extension-quiz-status" role="status">
         {audio.hasError ? (zh ? "音檔暫時無法播放。" : "Audio is unavailable.")
           : choice === null ? ""
           : correct ? (zh ? `答對了：${sound.hanji} ${sound.tailo}。` : `Correct: ${sound.value}, ${sound.tailo}.`)
           : (zh ? "再聽一次試試。" : "Listen again and retry.")}
       </p>
-      {correct && <button type="button" className="number-extension-button" onClick={onNext}>
+      {correct && <button type="button" className="number-extension-button number-extension-question-play" onClick={onNext}>
         {position === 2 ? (zh ? "再練一次" : "Practice again") : (zh ? "下一題" : "Next question")}
       </button>}
-    </div>
+    </section>
   );
 }
 
@@ -89,15 +93,16 @@ export default function NumberExtension({ zh }: { zh: boolean }) {
     <details className="number-extension" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>{zh ? "選做：4–10 加練" : "Optional: practice 4–10"}</summary>
       {open && <>
-        <p>{zh ? "點一個數字聽原音，再跟著念；不影響原課進度。" : "Hear each number and repeat it. This does not change lesson progress."}</p>
+        <h3 className="number-extension-heading">{zh ? "聽原音" : "Hear each number"}</h3>
         {numberExtensionGroups.map((group) => (
           <section key={group.label} aria-label={group.label}>
-            <h3>{group.label}</h3>
+            <h4 className="number-extension-group-label">{group.label}</h4>
             <ul>{group.entries.map((sound) => <NumberCard key={sound.value} sound={sound} zh={zh} />)}</ul>
           </section>
         ))}
         <ListenAndChoose zh={zh} />
         <p className="number-extension-attribution">
+          {zh ? "選做不計課程進度。" : "Optional practice does not change lesson progress."}{" "}
           {zh ? "原音：教育部《臺灣台語常用詞辭典》，未剪輯。" : "Unedited original recordings from the MOE Taigi Dictionary."}{" "}
           <a href={numberAudioLicense}>CC BY-ND 3.0 TW</a>
         </p>

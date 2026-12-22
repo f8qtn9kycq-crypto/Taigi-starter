@@ -2651,8 +2651,17 @@ footer a:hover {
 .number-extension-button { border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
 .number-extension-button:disabled { opacity: .6; cursor: not-allowed; }
 .number-extension-button[aria-pressed="true"] { font-weight: 700; border-width: 2px; }
-.number-extension-quiz > div { display: flex; gap: .4rem; flex-wrap: wrap; margin-block: .45rem; }
+.number-extension-heading { font-weight: 700; margin: .35rem 0 .45rem; }
+.number-extension-heading small { color: var(--ink-soft); font-size: .85em; margin-inline-start: .2rem; }
+.number-extension-group-label { color: var(--ink-soft); font-size: .85rem; margin: .45rem 0 .2rem; }
+.number-extension-quiz { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .55rem; }
 .number-extension-quiz button { min-width: 44px; }
+.number-extension-question-play { width: 100%; background: var(--jade); color: white; border-color: var(--jade); font-weight: 700; }
+.number-extension-answer-label { font-size: .85rem; font-weight: 600; margin: .55rem 0 .25rem; }
+.number-extension-quiz > div { display: grid; grid-template-columns: repeat(3, minmax(44px, 1fr)); gap: .4rem; }
+.number-extension-answer { font-weight: 600; }
+.number-extension-quiz-status { margin: .35rem 0; }
+.number-extension-quiz-status:empty { margin: 0; }
 .number-extension-attribution { font-size: .85rem; }
 
 /* The mobile lesson has a fixed-height shell; keep optional practice within
