@@ -19,7 +19,7 @@ const pojByTailo: Readonly<Record<string, string>> = {
   "A-bú": "A-bú",
   "A-pah": "A-pah",
   "Tsi̍t": "Chi̍t",
-  "Jī / lī": "Jī / lī",
+  "Jī": "Jī",
   "Sann": "Saⁿ",
   "Pn̄g": "Pn̄g",
   "Lim tsuí": "Lim chúi",
