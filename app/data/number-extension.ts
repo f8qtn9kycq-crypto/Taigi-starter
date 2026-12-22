@@ -27,5 +27,18 @@ export const numberExtensionGroups = [
   { label: "4–6", entries: extension.slice(0, 3) },
   { label: "7–10", entries: extension.slice(3) },
 ] as const;
-export const numberListeningModel = extension.find((entry) => entry.value === 6)!;
 export const numberListeningChoices = [4, 6, 8] as const;
+export const numberListeningModels = numberListeningChoices.map((value) => extension.find((entry) => entry.value === value)!);
+
+// Each round contains all three targets, with no immediate repeat at the round boundary.
+export function numberListeningRound(previous?: number, random = Math.random): NumberSound[] {
+  const remaining = [...numberListeningModels];
+  const round: NumberSound[] = [];
+  while (remaining.length) {
+    const eligible = remaining.filter((sound) => round.length > 0 || sound.value !== previous);
+    const next = eligible[Math.floor(random() * eligible.length)];
+    round.push(next);
+    remaining.splice(remaining.indexOf(next), 1);
+  }
+  return round;
+}
