@@ -504,16 +504,16 @@ export const lessonPackages7To12: readonly RawLessonPackage[] = [
     title: { zh: "我的生活對話", en: "My everyday conversation" },
     secondaryTitle: { zh: "My everyday conversation", en: "我的生活對話" },
     summary: {
-      zh: "把前面學過的問候、家庭和時間詞串成一段短對話。",
-      en: "Bring greetings, family, and time words together in one short conversation.",
+      zh: "用短情境複習吃飯、家裡和今天的台語說法。",
+      en: "Review Taigi for meals, home, and today through short scenarios.",
     },
     objective: {
       zh: "學習者能在不追求長句的情況下，完成一輪聽、回應、追問和生活連結。",
       en: "Learners can complete a short hear, respond, follow-up, and real-life connection loop without needing long sentences.",
     },
     mission: {
-      zh: "把食飯、阮兜和今仔日串成一輪短對話，完成聽、回應和追問。",
-      en: "Connect a meal, home, and today into one short conversation with a response and follow-up.",
+      zh: "看情境，選出餐食、地點和時間的台語說法。",
+      en: "Choose one Taigi answer in each short scenario: meal, place, or time.",
     },
     status: "planned",
     stagePlan,

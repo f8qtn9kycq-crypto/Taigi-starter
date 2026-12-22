@@ -89,3 +89,13 @@ test("completed lessons continue through playable path order", () => {
   assert.equal(nextPlayableLesson(playableLessons, orderedLessons[19].id), null);
   assert.equal(nextPlayableLesson(playableLessons, "missing-lesson"), null);
 });
+
+
+test("Lesson 20 describes the three text choices learners actually practice", () => {
+  const lesson = lessonCatalog.find((entry) => entry.pathOrder === 20);
+  assert.equal(lesson?.status, "prototype");
+  assert.ok(lesson?.status === "prototype");
+  assert.equal(lesson.mission.zh, "看情境，選出餐食、地點和時間的台語說法。");
+  assert.equal(lesson.mission.en, "Choose one Taigi answer in each short scenario: meal, place, or time.");
+  assert.deepEqual(lesson.phrases.map((phrase) => phrase.useScenario?.choices.find((choice) => choice.isCorrect)?.hanji), ["飯", "阮兜", "今仔日"]);
+});
