@@ -141,12 +141,12 @@ export const lessonPackages2To6: readonly RawLessonPackage[] = [
       makePhrase({
         id: "lesson-3-numbers-two",
         hanji: "二",
-        tailo: "Jī / lī",
+        tailo: "Jī",
         poj: null,
         meaning: { zh: "二；數字", en: "two; the number" },
         cultureNote: {
-          zh: "教育部記錄「jī、lī」及不同地區的讀音；正式課程需要教師決定主要示範音與變體呈現順序。",
-          en: "The MOE records jī, lī, and regional readings; the final lesson needs a teacher-approved primary model and variant order.",
+          zh: "本課音檔示範 jī；教育部也記錄 lī 等腔口，本課沒有另附這些讀音的音檔。",
+          en: "This recording models jī. The MOE also lists regional readings such as lī, which are not separately recorded in this lesson.",
         },
         source: moeSource("https://sutian.moe.edu.tw/und-hani/su/44/"),
       }),
@@ -191,9 +191,9 @@ export const lessonPackages2To6: readonly RawLessonPackage[] = [
             {
               id: "two",
               hanji: "二",
-              tailo: "Jī / lī",
+              tailo: "Jī",
               meaning: { zh: "二", en: "two" },
-              feedback: { zh: "「二」表示兩樣，和情境中的三樣不同。", en: "“Jī / lī” means two, not the three objects in this situation." },
+              feedback: { zh: "「二」是數字 2；題目要找的是 3。", en: "“Jī” is the number 2; this question asks for 3." },
               sourceUrl: "https://sutian.moe.edu.tw/und-hani/su/44/",
               isCorrect: false,
             },
