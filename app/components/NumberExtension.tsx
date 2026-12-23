@@ -32,8 +32,8 @@ function ListeningQuestion({ zh, sound, position, focusHear, onNext, onRetry }: 
   const correct = heard && choice === sound.value && !audio.hasError;
   useEffect(() => { if (focusHear) hearButton.current?.focus(); }, [focusHear]);
   return (
-    <section className="number-extension-quiz" aria-label={zh ? "聽辨測驗" : "Listening quiz"}>
-      <h3 className="number-extension-heading">{zh ? "聽辨" : "Listening quiz"} <small>{position + 1}/3</small></h3>
+    <section className="number-extension-quiz" aria-label={zh ? "聽力小測驗" : "Listening quiz"}>
+      <h3 className="number-extension-heading">{zh ? "聽力小測驗" : "Listening quiz"} <small>{position + 1}/3</small></h3>
       <button ref={hearButton} type="button" className={`number-extension-button${correct ? "" : " number-extension-question-play"}`} disabled={starting} onClick={async () => {
         if (pending.current) return;
         if (audio.hasError) { onRetry(); return; }
