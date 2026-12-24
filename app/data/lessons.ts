@@ -61,6 +61,16 @@ export const prototypeLesson: PlayableLesson = {
             feedback: { zh: "這句直接回答自己已經吃飽。", en: "This directly answers that you have eaten." },
             sourceUrl: "https://sutian.moe.edu.tw/zh-hant/su/3336/",
             isCorrect: true,
+            audioAttribution: {
+              contentHanji: "我食飽矣。",
+              audioUrl: "/audio/greeting-answer-49025.mp3",
+              sourceUrl: "https://sutian.moe.edu.tw/zh-hant/su/3336/",
+              originalUrl: "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49025.mp3",
+              license: "CC BY-ND 3.0 TW",
+              licenseUrl: "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+              speaker: null,
+              isUnmodifiedOriginal: true,
+            },
           },
           {
             id: "repeat-question",
