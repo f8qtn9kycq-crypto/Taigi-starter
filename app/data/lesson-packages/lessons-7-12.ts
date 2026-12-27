@@ -439,8 +439,8 @@ export const lessonPackages7To12: readonly RawLessonPackage[] = [
         poj: null,
         meaning: { zh: "今天、今日", en: "today" },
         cultureNote: {
-          zh: "這是第 5 課的核心詞，這裡作為時間軸的中間點重現，幫助學習者把舊詞帶進新對話。",
-          en: "This is a core word from Lesson 5; here it returns as the middle point of a time line so learners reuse an earlier word in a new dialogue.",
+          zh: "「今仔日」是時間軸的中間點，用它練習分辨昨天、今天和明天。",
+          en: "Kin-á-ji̍t is the middle point on the timeline. Use it to distinguish yesterday, today, and tomorrow.",
         },
         source: moeSource("https://sutian.moe.edu.tw/zh-hant/su/629/"),
       }),
@@ -590,8 +590,8 @@ export const lessonPackages7To12: readonly RawLessonPackage[] = [
         poj: null,
         meaning: { zh: "今天、今日", en: "today" },
         cultureNote: {
-          zh: "第 5 課和第 11 課的時間詞在最後一課重現，讓學習者可以完成「今天如何」的簡短生活對話。",
-          en: "The time word from Lessons 5 and 11 returns so learners can complete a short conversation about today.",
+          zh: "把時間與日常課練過的「今仔日」帶入最後一課的生活情境。",
+          en: "Bring kin-á-ji̍t from the time and daily-life lessons into this final everyday scenario.",
         },
         source: moeSource("https://sutian.moe.edu.tw/zh-hant/su/629/"),
       }),
