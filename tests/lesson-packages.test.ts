@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { lessonPackages } from "../app/data/lesson-packages.ts";
-import { prototypeLesson } from "../app/data/lessons.ts";
+import { lessonCatalog, prototypeLesson } from "../app/data/lessons.ts";
 import { TEACHER_REVIEW_CHECK_IDS } from "../app/types/lesson-package.ts";
 
 test("planned lesson packages carry complete POJ and original-audio metadata", () => {
@@ -106,4 +106,31 @@ test("previously partial audio mappings expose only the exact MOE audio content"
     }
   }
   assert.equal(auditedCount, expected.size);
+});
+
+test("today context notes use topics rather than stale curriculum numbers", () => {
+  const targets = [
+    {
+      id: "lesson-11-time-today",
+      pathOrder: 12,
+      zh: "「今仔日」是時間軸的中間點，用它練習分辨昨天、今天和明天。",
+      en: "Kin-á-ji̍t is the middle point on the timeline. Use it to distinguish yesterday, today, and tomorrow.",
+    },
+    {
+      id: "lesson-12-conversation-today",
+      pathOrder: 20,
+      zh: "把時間與日常課練過的「今仔日」帶入最後一課的生活情境。",
+      en: "Bring kin-á-ji̍t from the time and daily-life lessons into this final everyday scenario.",
+    },
+  ] as const;
+
+  for (const { id, pathOrder, zh, en } of targets) {
+    const lesson = lessonCatalog.find((entry) => entry.pathOrder === pathOrder);
+    assert.ok(lesson && "phrases" in lesson, `Missing playable UI lesson ${pathOrder}`);
+    const phrase = lesson.phrases.find((entry) => entry.id === id);
+    assert.ok(phrase, `Missing ${id} in UI lesson ${pathOrder}`);
+    assert.deepEqual(phrase.cultureNote, { zh, en });
+    assert.equal(phrase.hanji, "今仔日");
+    assert.equal(phrase.source.canonicalUrl, "https://sutian.moe.edu.tw/zh-hant/su/629/");
+  }
 });
