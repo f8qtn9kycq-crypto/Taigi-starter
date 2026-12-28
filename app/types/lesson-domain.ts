@@ -34,6 +34,7 @@ export type LessonUseScenarioChoice = {
   feedback: LocalizedText;
   sourceUrl: string;
   isCorrect: boolean;
+  audioAttribution?: LessonAudioAttribution;
 };
 
 export type LessonUseScenario = {

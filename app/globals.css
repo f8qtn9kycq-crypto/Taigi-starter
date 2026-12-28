@@ -1523,6 +1523,16 @@ a:focus-visible {
   font-weight: 800;
 }
 
+.use-answer-audio .listen-button {
+  min-height: 44px;
+}
+
+.use-answer-audio .media-attribution a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .recording-playback {
   display: grid;
   gap: 8px;
